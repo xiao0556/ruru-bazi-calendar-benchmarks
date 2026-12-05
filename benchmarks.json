@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "project": "RURU BaZi Calendar & True Solar Time Benchmarks",
+  "homepage": "https://imruru.com/en/methodology",
+  "updated": "2026-12-05",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "category": "solar_term_boundary",
+      "title": "2027 Li Chun (315 deg solar longitude) Year Pillar transition",
+      "rule": "Year Pillar transitions at exact astronomical Li Chun (approx. 2027-02-04 05:46 UTC+8), not Jan 1 or Lunar New Year.",
+      "expected": {
+        "before_li_chun": "Bing Wu (丙午)",
+        "after_li_chun": "Ding Wei (丁未)"
+      },
+      "reference_url": "https://imruru.com/en/learn/2027-lichun-vs-lunar-new-year"
+    },
+    {
+      "id": "CASE-02",
+      "category": "lichun_vs_lunar_new_year",
+      "title": "Date between 2027 Li Chun (Feb 4) and 2027 Lunar New Year (Feb 6)",
+      "input": {
+        "local_date": "2027-02-05",
+        "local_time": "12:00",
+        "timezone": "Asia/Shanghai"
+      },
+      "expected": {
+        "year_pillar": "Ding Wei (丁未)",
+        "month_pillar": "Ren Yin (壬寅)",
+        "note": "Already in the 2027 Ding Wei BaZi year despite Lunar New Year falling on 2027-02-06."
+      },
+      "reference_url": "https://imruru.com/en/learn/2027-ding-wei-fire-goat-bazi"
+    },
+    {
+      "id": "CASE-03",
+      "category": "true_solar_time_longitude",
+      "title": "Far-west longitude in wide civil timezone (Urumqi, 87.6E, UTC+8)",
+      "input": {
+        "city": "Urumqi",
+        "longitude_deg": 87.6,
+        "civil_timezone_meridian_deg": 120.0,
+        "civil_clock_time": "23:30"
+      },
+      "expected": {
+        "longitude_offset_minutes": -129.6,
+        "approx_solar_time": "21:20 (before Equation of Time)",
+        "hour_branch": "Hai (亥, 21:00-23:00)",
+        "day_pillar_rollover": false
+      },
+      "reference_url": "https://imruru.com/en/learn/true-solar-time"
+    },
+    {
+      "id": "CASE-04",
+      "category": "historical_china_dst",
+      "title": "Mainland China historical Daylight Saving Time (1986-1991)",
+      "input": {
+        "city": "Beijing",
+        "longitude_deg": 116.4,
+        "wall_clock": "1988-07-15 11:20 (China DST, UTC+9)"
+      },
+      "expected": {
+        "standard_time_utc8": "10:20",
+        "hour_branch": "Si (巳, 09:00-11:00)",
+        "pitfall": "Ignoring 1986-1991 China DST misclassifies this birth into Wu (午, 11:00-13:00)."
+      },
+      "reference_url": "https://imruru.com/en/learn/daylight-saving-and-overseas-birth"
+    },
+    {
+      "id": "CASE-05",
+      "category": "overseas_dst",
+      "title": "Overseas birth during US Eastern Daylight Time (EDT, UTC-4)",
+      "input": {
+        "city": "New York",
+        "longitude_deg": -74.0,
+        "standard_meridian_utc_minus_4": -60.0
+      },
+      "expected": {
+        "dst_active": true,
+        "longitude_offset_from_edt_meridian_minutes": -56.0,
+        "note": "Always compute True Solar Time relative to the active UTC offset meridian (or directly from UTC + longitude*4m + EoT)."
+      },
+      "reference_url": "https://imruru.com/en/learn/daylight-saving-and-overseas-birth"
+    },
+    {
+      "id": "CASE-06",
+      "category": "late_rat_hour",
+      "title": "Late Rat Hour transparency rule (23:00-23:59 True Solar Time)",
+      "expected": {
+        "must_declare_convention": true,
+        "note": "Explicitly state whether Day Pillar switches at 00:00 (Late Rat) or 23:00 so users can reconcile differences across engines."
+      },
+      "reference_url": "https://imruru.com/en/learn/why-bazi-charts-differ"
+    },
+    {
+      "id": "CASE-07",
+      "category": "unknown_birth_time",
+      "title": "Missing birth hour integrity check",
+      "expected": {
+        "year_month_day_pillars": "computed",
+        "hour_pillar": null,
+        "must_not_fabricate_hour": true
+      },
+      "reference_url": "https://imruru.com/en/learn/unknown-birth-time"
+    },
+    {
+      "id": "CASE-08",
+      "category": "classical_60_jiazi_math",
+      "title": "Yin-stem counter-clockwise 12 Life Stages and exact Na Yin",
+      "expected": {
+        "Ding Wei (丁未)": { "na_yin": "Heavenly River Water (天河水)", "life_stage": "Crown (冠带)", "hidden_stems": ["己", "丁", "乙"] },
+        "Yi Hai (乙亥)": { "na_yin": "Mountain-Top Fire (山头火)", "life_stage": "Death (死 - inward stillness)", "hidden_stems": ["壬", "甲"] },
+        "Ding Hai (丁亥)": { "na_yin": "Rooftop Earth (屋上土)", "life_stage": "Conception (胎)", "hidden_stems": ["壬", "甲"], "special_star": "Self-Sitting Heavenly Nobleman (日坐天乙贵人)" }
+      },
+      "reference_url": "https://imruru.com/en/learn/day-pillars"
+    },
+    {
+      "id": "CASE-09",
+      "category": "branch_interaction_accuracy",
+      "title": "2027 Ding Wei branch interaction verification (Fu Yin vs. Self-Penalty vs. Three Earth Penalties)",
+      "expected": {
+        "wei_meets_wei": "Fu Yin (未未伏吟, repetition/mirror) - NOT a Self-Penalty",
+        "self_penalty_branches": ["Chen (辰)", "Wu (午)", "You (酉)", "Hai (亥)"],
+        "three_earth_penalties_requires_all_three": ["Chou (丑)", "Xu (戌)", "Wei (未)"]
+      },
+      "reference_url": "https://imruru.com/en/learn/2027-fire-goat-clashes-harms"
+    },
+    {
+      "id": "CASE-10",
+      "category": "lunar_new_year_astronomy",
+      "title": "Astronomical definition of Chinese Lunar New Year",
+      "expected": {
+        "rule": "Second new moon after the Winter Solstice (or the third new moon when an intercalary leap lunar month intervenes).",
+        "common_error_to_reject": "First new moon after the Winter Solstice"
+      },
+      "reference_url": "https://imruru.com/en/learn/2027-lichun-vs-lunar-new-year"
+    }
+  ]
+}
