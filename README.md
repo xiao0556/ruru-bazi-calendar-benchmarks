@@ -14,7 +14,8 @@ Most discrepancies between online BaZi calculators have nothing to do with inter
 
 When users test the same birth date across five different BaZi sites and get three different Day Masters or Hour Pillars, trust breaks immediately. This lightweight public benchmark collects the **10 edge cases that break naive calculators most often**, so developers, researchers, and curious learners can verify calendar rules openly.
 
-- **Try the live free calculator (no sign-up, True Solar Time built in)**: [https://imruru.com/en/](https://imruru.com/en/)
+- **Free BaZi Calculator (No Sign-Up, True Solar Time Built In)**: [https://imruru.com/en/](https://imruru.com/en/)
+- **Free BaZi Chart Online (Four Pillars, Day Master & Hidden Stems)**: [https://imruru.com/en/bazi-chart](https://imruru.com/en/bazi-chart)
 - **Full Calendar Methodology & Transparency Notes**: [https://imruru.com/en/methodology](https://imruru.com/en/methodology)
 - **True Solar Time Deep Dive**: [https://imruru.com/en/learn/true-solar-time](https://imruru.com/en/learn/true-solar-time)
 - **Historical DST & Overseas Births**: [https://imruru.com/en/learn/daylight-saving-and-overseas-birth](https://imruru.com/en/learn/daylight-saving-and-overseas-birth)
